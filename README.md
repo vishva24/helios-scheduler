@@ -19,7 +19,7 @@ A full-stack prototype of a **pull-based GPU task scheduler** designed for decen
 │                                                      │
 │  /nodes/register   — GPU node joins the network      │
 │  /nodes/pull       — node requests a task (pull)     │
-│  /nodes/heartbeat  — liveness ping every 5s          │
+│  /nodes/heartbeat  — liveness ping (heartbeat)       │
 │  /tasks/submit     — client submits an AI task       │
 │  /ws               — WebSocket broadcast endpoint    │
 └──────────┬────────────────────────┬─────────────────┘
@@ -44,7 +44,7 @@ A full-stack prototype of a **pull-based GPU task scheduler** designed for decen
 | **Economic incentives** | Nodes earn BSAI rewards on completion; green energy nodes earn 30% more — outsources reliability enforcement to the protocol |
 | **Decoupled scheduler** | Separate coordination layer from execution agent — clean separation of concerns, independently scalable |
 | **WebSocket push** | Backend broadcasts state to all connected dashboards instantly on every change — no polling overhead |
-| **Heartbeat watchdog** | Nodes ping every 5s; watchdog auto-marks offline after 10s timeout and re-queues orphaned tasks |
+| **Heartbeat watchdog** | Nodes send heartbeats (in auto mode the dashboard simulates node agents pinging every 2.5s); watchdog checks every 3s, auto-marks offline after 10s timeout and re-queues orphaned tasks |
 
 ---
 
