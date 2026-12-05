@@ -471,10 +471,16 @@ async function startAuto() {
     const t = DEMO_TASKS[tick % DEMO_TASKS.length];
     await api('POST','/tasks/submit', {...t, payload:`${t.payload} (tick ${tick})`});
 
-    // Pull on all idle nodes
     const nodes = await api('GET','/nodes');
     if (nodes) {
-      for (const n of nodes.filter(nd => nd.status==='idle')) {
+      // Simulated node agents send a heartbeat every tick, so the watchdog
+      // keeps healthy nodes online and dropped nodes can rejoin.
+      for (const n of nodes) {
+        await api('POST','/nodes/heartbeat',{node_id:n.node_id});
+      }
+      // Pull on all idle nodes
+      const fresh = await api('GET','/nodes') || [];
+      for (const n of fresh.filter(nd => nd.status==='idle')) {
         await api('POST','/nodes/pull',{node_id:n.node_id});
       }
     }
