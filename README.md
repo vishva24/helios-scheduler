@@ -76,12 +76,11 @@ cd helios-scheduler
 # 2. Install dependencies
 pip install -r requirements.txt
 
-# 3. Start the backend
-cd backend
+# 3. Start the backend (from the repo root)
 uvicorn main:app --reload --port 8000
 
 # 4. Open the dashboard
-# Open frontend/index.html in your browser
+# Open index.html in your browser
 ```
 
 ---
